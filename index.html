@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101311">
+    <title>Along the Street — Street View Drive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Along the Street home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>along the <strong>street</strong></span>
+        </a>
+        <div class="topbar-center"><span class="live-dot"></span><span id="connection-label">CONNECT A MAP KEY TO BEGIN</span></div>
+        <button class="icon-button" id="fullscreen-button" type="button" aria-label="Toggle fullscreen" title="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+        </button>
+      </header>
+
+      <section class="workspace" aria-label="Street View workspace">
+        <section class="journey-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR JOURNEY</p>
+              <h1>Pick a starting point</h1>
+            </div>
+            <span class="step-number">01 <span>/ 02</span></span>
+          </div>
+          <p class="panel-intro">Choose any spot on the map with Street View coverage. We’ll find the nearest road and take it from there.</p>
+
+          <form id="key-form" class="key-form">
+            <label for="api-key">Google Maps API key</label>
+            <div class="key-input-row">
+              <input id="api-key" name="api-key" type="password" placeholder="Paste your API key" autocomplete="off" spellcheck="false" required>
+              <button class="load-key-button" type="submit" aria-label="Load Google Maps">Load <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="form-hint">Enable Maps JavaScript API + billing. Serve from localhost; key stays in this tab.</p>
+          </form>
+
+          <div class="map-frame">
+            <div id="map" aria-label="Map for choosing your starting location"></div>
+            <div class="map-empty" id="map-empty">
+              <span class="map-pin" aria-hidden="true"><span></span></span>
+              <span>MAP WILL APPEAR HERE</span>
+            </div>
+            <div class="map-caption"><span class="map-caption-dot"></span><span id="map-caption">Waiting for map connection</span></div>
+          </div>
+
+          <div class="route-card" id="route-card">
+            <div class="route-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 20V4m0 0L4 7m3-3 3 3M17 20V4m0 0-3 3m3-3 3 3"/></svg>
+            </div>
+            <div class="route-copy">
+              <span class="route-label">DIRECTION OF TRAVEL</span>
+              <strong id="route-direction">Northeast <span>↗</span></strong>
+            </div>
+            <span class="route-badge" id="route-badge">READY</span>
+          </div>
+
+          <div class="location-readout">
+            <span class="readout-label">CURRENT POSITION</span>
+            <span class="readout-value" id="position-readout">Select a point on the map</span>
+          </div>
+          <div class="sidebar-footer">
+            <span class="keyboard-hint"><kbd>SPACE</kbd> play / pause</span>
+            <span class="build-label">STREET VIEW SIMULATOR <span>·</span> 01</span>
+          </div>
+        </section>
+
+        <section class="drive-panel" aria-label="Street View and driving controls">
+          <div class="panorama-wrap">
+            <div id="panorama" aria-label="Google Street View panorama"></div>
+            <div class="panorama-placeholder" id="panorama-placeholder">
+              <div class="placeholder-sun"></div>
+              <div class="placeholder-road"></div>
+              <div class="placeholder-road-mark"></div>
+              <div class="placeholder-content">
+                <span class="placeholder-icon" aria-hidden="true">↗</span>
+                <p>THE ROAD IS YOURS</p>
+                <span>Load your map key, then pick a starting point.</span>
+              </div>
+            </div>
+            <div class="scene-topline">
+              <div class="scene-location"><span class="scene-location-icon">◎</span><span id="scene-label">Awaiting a location</span></div>
+              <span class="scene-live"><span></span> LIVE VIEW</span>
+            </div>
+            <div class="scene-bottomline">
+              <span class="scene-coordinate" id="scene-coordinate">--° --' --"</span>
+              <span class="scene-source">GOOGLE STREET VIEW</span>
+            </div>
+            <div class="notice" id="notice" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="control-deck">
+            <div class="transport">
+              <button class="play-button" id="play-button" type="button" aria-label="Start moving" disabled>
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+                <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>
+              </button>
+              <div class="transport-copy">
+                <span class="transport-label" id="transport-label">READY WHEN YOU ARE</span>
+                <span class="transport-hint" id="transport-hint">Pick a point on the map to begin</span>
+              </div>
+              <div class="heading-display"><span class="readout-label">HEADING</span><strong id="heading-readout">NE <span>↗</span></strong></div>
+            </div>
+
+            <div class="speed-control">
+              <div class="speed-heading">
+                <div><span class="speed-title">TRAVEL SPEED</span><span class="speed-subtitle">Negative reverses direction</span></div>
+                <div class="speed-number"><strong id="speed-value">0</strong><span>km/h</span></div>
+              </div>
+              <div class="slider-wrap">
+                <span class="slider-end">−</span>
+                <input id="speed-slider" type="range" min="-90" max="90" value="0" step="1" aria-label="Travel speed in kilometers per hour" disabled>
+                <span class="slider-end">+</span>
+              </div>
+              <div class="speed-scale"><span>−90</span><span>0</span><span>+90</span></div>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer class="footer"><span>Movement follows connected Street View road panoramas</span><span class="footer-right">A LITTLE LESS STILL <span>↗</span></span></footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
